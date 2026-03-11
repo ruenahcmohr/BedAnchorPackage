@@ -1,7 +1,7 @@
 # TapeRunner
 Python 3 program for spooling NC files to grbl. 
 
-![image](TapeRunner2.png)
+![image](TapeRunner3.png)
 
 Depencies:
   python3-serial

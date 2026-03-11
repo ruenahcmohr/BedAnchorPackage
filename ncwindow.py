@@ -16,7 +16,8 @@ class NC_file(Frame):
 
         fileMenu = Menu(parent.menubar, tearoff=0)
         fileMenu.add_command(label="Open", command = self.open_command)
-        fileMenu.add_command(label="Save As", command = self.save_command)        
+        fileMenu.add_command(label="Save As", command = self.save_command)   
+        fileMenu.add_command(label="New", command = self.new_command)     
         self.parent.menubar.add_cascade(label="File", menu=fileMenu)        
 
         self.filename = StringVar( self ) 
@@ -48,7 +49,12 @@ class NC_file(Frame):
             self.txt.delete(1.0, END)
             self.txt.insert(END, iofile.read())
             iofile.close()
-            self.set_line_num(1)            
+            self.set_line_num(1)    
+	    
+    def  new_command(self):
+       if (self.jump_enable):
+         self.txt.delete(1.0, END)
+         self.set_line_num(1)  
 
     def save_command(self):
         ftypes = [('NC files', '*.nc'), ('All files', '*')]

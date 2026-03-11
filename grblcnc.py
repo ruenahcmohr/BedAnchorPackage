@@ -34,6 +34,7 @@ class grbl_cnc(Frame):
         self.CNCMenu.add_command(label="Run",        command = self.run_command, state='disabled')
         self.CNCMenu.add_command(label="Pause",      command = self.pause_command, state='disabled')
         self.CNCMenu.add_command(label="Stop",       command = self.stop_command, state='disabled')   
+        self.CNCMenu.add_command(label="Reset",      command = self.reset_command, state='disabled')   
         self.CNCMenu.add_separator()   
         self.CNCMenu.add_command(label="Connect",    command = self.connect_command, state='disabled')
         self.CNCMenu.add_command(label="Disconnect", command = self.disconnect_command, state='disabled')
@@ -69,7 +70,8 @@ class grbl_cnc(Frame):
         self.CNCMenu.entryconfigure('Step',  state = 'normal')
         self.CNCMenu.entryconfigure('Run',   state = 'normal')   
         self.CNCMenu.entryconfigure('Pause', state = 'normal')
-        self.CNCMenu.entryconfigure('Stop',  state = 'normal')     
+        self.CNCMenu.entryconfigure('Stop',  state = 'normal')  
+        self.CNCMenu.entryconfigure('Reset', state = 'normal')     
       return
       
     def disconnect_command(self):
@@ -79,6 +81,7 @@ class grbl_cnc(Frame):
         self.CNCMenu.entryconfigure('Run',   state = 'disabled')   
         self.CNCMenu.entryconfigure('Pause', state = 'disabled')
         self.CNCMenu.entryconfigure('Stop',  state = 'disabled')  
+        self.CNCMenu.entryconfigure('Reset', state = 'disabled')  
       return
      
         
@@ -152,7 +155,10 @@ class grbl_cnc(Frame):
 #	      rply = re.search('^(.+):', thisLine)
 #	      print rply.group(0)
       return
-             
+            
+    def reset_command(self):
+       self.CommPort.write(b"\x18")
+       return         
              
     def sendLine(self):
         s = self.parent.ncfile.get_line()
